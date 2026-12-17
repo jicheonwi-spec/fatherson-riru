@@ -2,22 +2,27 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202c37;font:16px/1.75 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:#152c3c;color:#fff;border-bottom:5px solid #df8255}main,.cover{width:min(1120px,92%);margin:auto}.cover{padding:32px 0 0;position:relative}small,label,footer{font-size:13px;color:#596b73}header small{letter-spacing:3px;color:#f2b48b}h1{font:900 46px serif;margin:10px 0 22px;letter-spacing:4px}header b{position:absolute;right:0;top:45px;color:#d9e4e8;font-size:13px;text-align:right}button,input,select{font:inherit;color:inherit;border:1px solid #d6d9d6;background:white;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover{border-color:#c96b43}nav button{background:none;border:none;border-radius:8px 8px 0 0;color:#e2e7ed;font-weight:bold}nav .on,#copy{background:#da794a;color:white}section{display:flex;gap:10px;margin:22px 0 12px}input{flex:1;min-width:0;cursor:text}.grid{display:grid;grid-template-columns:310px 1fr;gap:24px}aside{max-height:68vh;overflow:auto}aside button{display:block;text-align:left;width:100%;margin-bottom:6px;font-size:15px}aside .on{background:#193b50;color:white}article{padding:clamp(18px,4vw,45px);border:1px solid #e0ddd4;border-radius:14px;background:#fff;align-self:start}h2{margin:6px 0 24px;line-height:1.45}p{white-space:pre-line;margin:10px 0 20px}strong{color:#a34b28}#copy{float:right;font-size:14px;border:0;margin-left:6px}footer{padding:25px 0 45px}#pager{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:16px}#pager button{font-size:14px}button:disabled{opacity:.4}#total{display:block;margin-bottom:7px}
 @media(max-width:740px){.grid{display:block}aside{max-height:180px;margin-bottom:14px}header b{font-size:11px}h1{font-size:34px}nav button{font-size:14px;padding:9px}section{margin-top:14px}input,select{padding:7px}article{scroll-margin-top:8px}}
+#jump:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}#jump a{border:1px solid #ccd5d8;background:white;color:#15425a;text-decoration:none;padding:6px 10px;border-radius:7px;font-size:14px}#jump a:hover{border-color:#da794a}article p span{display:block;margin:8px 0}article p b{color:#265d72}nav{display:flex}nav button{order:2}nav button:first-child{order:0}nav button:last-child{order:1}@media(max-width:420px){nav button{padding:8px 6px}#jump a{font-size:12px}}
 </style>
 <header><div class="cover"><small>RIRU　 /　 설정집</small><h1>부전자전</h1><b>LIKE FATHER<br>LIKE SON</b><nav></nav></div></header>
-<main><section><input type="search" placeholder="이름이나 사건 검색" aria-label="검색"><select aria-label="분류"></select></section><label id="total"></label><div class="grid"><aside></aside><article></article></div><footer>부전자전 · 스토리 활화산 · 그림 복코 · <a href="https://toptoon.com/comic/ep_list/Like_father_like_son" style="color:inherit">탑툰에서 작품 보기</a><br>성인용 · 회차별 스포일러 포함. 글자 수는 제목·공백·줄바꿈을 포함한 복사 기준입니다. 인물의 말투와 행동 지침은 대화용 해석입니다. 자료 범위는 세계관에서 확인하세요.</footer></main>
-<script src="data.js?v=20261218"></script><script>
-const $=s=>document.querySelector(s),q=$('input'),f=$('select'),keys=['world','story','cast'],tabs=['세계관','회차별 이야기','캐릭터'],a=$('article')
+<main><div id="jump" hidden><a href="#timeline-1">처음부터</a><a href="#timeline-5">천봉고 시작 · 1화</a><a href="#timeline-13">현재 시작 · 28화 후반</a><a href="#timeline-19">최신 산행 · 53화</a></div><section><input type="search" placeholder="이름이나 사건 검색" aria-label="검색"><select aria-label="분류"></select></section><label id="total"></label><div class="grid"><aside></aside><article></article></div><footer>부전자전 · 스토리 활화산 · 그림 복코 · <a href="https://toptoon.com/comic/ep_list/Like_father_like_son" style="color:inherit">탑툰에서 작품 보기</a><br>성인용 · 회차별 스포일러 포함. 글자 수는 제목·공백·줄바꿈을 포함한 복사 기준입니다. 인물의 말투와 행동 지침은 대화용 해석입니다. 자료 범위는 세계관에서 확인하세요.</footer></main>
+<script src="data.js?v=20261218b"></script><script>
+const $=s=>document.querySelector(s),q=$('input'),f=$('select'),keys=['world','story','person','timeline'],tabs=['세계관','회차','캐릭터','스토리'],a=$('article')
 let k,rows,id
 function el(t,x,fn){let b=document.createElement(t);b.textContent=x;if(fn)b.onclick=fn;return b}
 function go(i){location.hash=keys[k]+'-'+i;if(innerWidth<741)a.scrollIntoView()}
 function route(){
+ if(location.hash.startsWith('#timeline-') && k!==3){q.value='';f.selectedIndex=0}
  let [key,num]=location.hash.slice(1).split('-'),next=Math.max(0,keys.indexOf(key))
+ if(key==='cast'){next=2;num=[1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 9, 8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 17, 36, 37][Number(num)-1]||1}
  if(next!==k){k=next;q.value='';f.replaceChildren(...['전체',...new Set(db[k].map(r=>r[1]))].map(t=>el('option',t)))}
  id=Number(num)||1; if(num && db[k][id-1] && ((f.selectedIndex && db[k][id-1][1]!==f.value)||!db[k][id-1].join('').replace(/\s/g,'').toLowerCase().includes(q.value.replace(/\s/g,'').toLowerCase()))){q.value='';f.selectedIndex=0}
  $('nav').replaceChildren(...tabs.map((t,i)=>{let b=el('button',t,()=>{q.value='';f.selectedIndex=0;location.hash=keys[i]+'-1';route()});if(i===k)b.className='on';return b}))
  show()
 }
 function show(){
+ $('#jump').hidden=k!==3
+
  rows=db[k].map((r,i)=>i+1).filter(i=>{let r=db[k][i-1];return (!f.selectedIndex||r[1]===f.value)&&r.join('').replace(/\s/g,'').toLowerCase().includes(q.value.trim().replace(/\s/g,'').toLowerCase())})
  if(!rows.includes(id))id=rows[0]
  $('#total').textContent=rows.length+'건 / 전체 '+db[k].length+'건'
@@ -25,10 +30,11 @@ function show(){
  if(!id){a.textContent='검색 결과가 없습니다.';return}
  let [title,cat,...body]=db[k][id-1],copy=el('button','복사',async()=>{let txt=[title,...body].join('\n');try{await navigator.clipboard.writeText(txt);copy.textContent='복사 완료'}catch{let box=el('textarea',txt);a.append(box);box.select();if(document.execCommand('copy')){box.remove();copy.textContent='복사 완료'}}});copy.id='copy'
  a.replaceChildren(copy,el('small',cat+' · '+[title,...body].join('\n').length.toLocaleString('ko-KR')+'자'),el('h2',title))
- body.forEach(line=>{let p=el('p',''),j=line.indexOf('｜');if(j>0){p.append(el('strong',line.slice(0,j)),el('br',''));line=line.slice(j+1)}p.append(line);a.append(p)})
+ body.forEach(line=>{let p=el('p',''),j=line.indexOf('｜');if(j>0){p.append(el('strong',line.slice(0,j)),el('br',''));line=line.slice(j+1)}if(line.startsWith('\n- 학생 시점')){for(let part of line.trim().split('\n')){let v=el('span','');v.append(el('b',part.slice(0,7)),el('br',''),part.slice(7).trim());p.append(v)}}else p.append(line);a.append(p)})
  let bar=el('div','');bar.id='pager';[-1,1].forEach(v=>{let i=rows[rows.indexOf(id)+v],b=el('button',v<0?'← 이전':'다음 →',()=>{go(i);a.scrollIntoView()});b.disabled=!i;bar.append(b)});a.append(bar)
  let active=$('aside .on');$('aside').scrollTop=active.offsetTop-$('aside').offsetTop-60
 }
+$('#jump').onclick=e=>{if(e.target.tagName==='A'){q.value='';f.selectedIndex=0;if(e.target.hash===location.hash)route()}}
 q.oninput=f.onchange=()=>{id=0;show();history.replaceState(null,'','#'+keys[k]+'-'+(id||1))};onhashchange=route;route()
 </script></html>
 
