@@ -4,8 +4,8 @@
 @media(max-width:740px){.grid{display:block}aside{max-height:180px;margin-bottom:14px}header b{font-size:11px}h1{font-size:34px}nav button{font-size:14px;padding:9px}section{margin-top:14px}input,select{padding:7px}article{scroll-margin-top:8px}}
 </style>
 <header><div class="cover"><small>RIRU　 /　 설정집</small><h1>부전자전</h1><b>LIKE FATHER<br>LIKE SON</b><nav></nav></div></header>
-<main><section><input type="search" placeholder="이름이나 사건 검색" aria-label="검색"><select aria-label="분류"></select></section><label id="total"></label><div class="grid"><aside></aside><article></article></div><footer>부전자전 · 스토리 활화산 · 그림 복코 · <a href="https://toptoon.com/comic/ep_list/Like_father_like_son" style="color:inherit">탑툰에서 작품 보기</a><br>회차별 스포일러 포함. 인물의 말투와 행동 지침은 대화용 해석입니다. 자료 범위는 세계관에서 확인하세요.</footer></main>
-<script src="data.js"></script><script>
+<main><section><input type="search" placeholder="이름이나 사건 검색" aria-label="검색"><select aria-label="분류"></select></section><label id="total"></label><div class="grid"><aside></aside><article></article></div><footer>부전자전 · 스토리 활화산 · 그림 복코 · <a href="https://toptoon.com/comic/ep_list/Like_father_like_son" style="color:inherit">탑툰에서 작품 보기</a><br>성인용 · 회차별 스포일러 포함. 글자 수는 제목·공백·줄바꿈을 포함한 복사 기준입니다. 인물의 말투와 행동 지침은 대화용 해석입니다. 자료 범위는 세계관에서 확인하세요.</footer></main>
+<script src="data.js?v=20261218"></script><script>
 const $=s=>document.querySelector(s),q=$('input'),f=$('select'),keys=['world','story','cast'],tabs=['세계관','회차별 이야기','캐릭터'],a=$('article')
 let k,rows,id
 function el(t,x,fn){let b=document.createElement(t);b.textContent=x;if(fn)b.onclick=fn;return b}
@@ -24,7 +24,7 @@ function show(){
  $('aside').replaceChildren(...rows.map(i=>{let b=el('button',db[k][i-1][0],()=>go(i));if(i===id)b.className='on';return b}))
  if(!id){a.textContent='검색 결과가 없습니다.';return}
  let [title,cat,...body]=db[k][id-1],copy=el('button','복사',async()=>{let txt=[title,...body].join('\n');try{await navigator.clipboard.writeText(txt);copy.textContent='복사 완료'}catch{let box=el('textarea',txt);a.append(box);box.select();if(document.execCommand('copy')){box.remove();copy.textContent='복사 완료'}}});copy.id='copy'
- a.replaceChildren(copy,el('small',cat),el('h2',title))
+ a.replaceChildren(copy,el('small',cat+' · '+[title,...body].join('\n').length.toLocaleString('ko-KR')+'자'),el('h2',title))
  body.forEach(line=>{let p=el('p',''),j=line.indexOf('｜');if(j>0){p.append(el('strong',line.slice(0,j)),el('br',''));line=line.slice(j+1)}p.append(line);a.append(p)})
  let bar=el('div','');bar.id='pager';[-1,1].forEach(v=>{let i=rows[rows.indexOf(id)+v],b=el('button',v<0?'← 이전':'다음 →',()=>{go(i);a.scrollIntoView()});b.disabled=!i;bar.append(b)});a.append(bar)
  let active=$('aside .on');$('aside').scrollTop=active.offsetTop-$('aside').offsetTop-60
